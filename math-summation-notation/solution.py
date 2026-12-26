@@ -1,0 +1,22 @@
+from collections.abc import Callable
+from typing import Any
+
+
+def summation(f: Callable[..., Any], lo: int, hi: int) -> int:
+    """
+    f:  a function taking a single integer and returning a number
+    lo: the starting index (inclusive)
+    hi: the ending index (inclusive)
+
+    Returns:
+        Sum_{i=lo}^{hi} f(i), the sum of f(i) for every integer i from
+        lo to hi, both ends included. If hi < lo, the sum is empty (0).
+    """
+    if hi < lo:
+        return 0
+
+    total = 0
+    for i in range(lo, hi+1):
+        total += f(i)
+
+    return total
